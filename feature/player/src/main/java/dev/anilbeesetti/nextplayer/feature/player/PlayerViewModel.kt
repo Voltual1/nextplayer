@@ -41,6 +41,7 @@ class PlayerViewModel(
         val setHdrEnabled: (Boolean) -> Unit,
         val tryDecoderFallback: () -> Unit,
         val requestRename: () -> Unit,
+        val takeScreenshot: () -> Unit,
     )
 
     private val stateInternal = MutableStateFlow(
@@ -67,6 +68,8 @@ class PlayerViewModel(
             is PlayerAction.SelectAudio -> output.selectAudio()
 
             is PlayerAction.RequestRename -> output.requestRename()
+
+            is PlayerAction.TakeScreenshot -> output.takeScreenshot()
 
             is PlayerAction.PlayInBackground -> output.playInBackground()
 
@@ -217,6 +220,7 @@ sealed interface PlayerAction {
     data object SelectSubtitle : PlayerAction
     data object SelectAudio : PlayerAction
     data object RequestRename : PlayerAction
+    data object TakeScreenshot : PlayerAction
     data object PlayInBackground : PlayerAction
     data class SetVideoDecoderMode(val mode: DecoderMode) : PlayerAction
     data class SetAudioDecoderMode(val mode: DecoderMode) : PlayerAction

@@ -606,4 +606,7 @@
     <string name="hlg" translatable="false">HLG</string>
     <string name="sdr">SDR</string>
     <string name="hdr_playback">HDR playback</string>
+    <string name="take_screenshot">Take screenshot</string>
+    <string name="screenshot_saved">Screenshot saved to gallery</string>
+    <string name="screenshot_failed">Failed to take screenshot</string>
 </resources>

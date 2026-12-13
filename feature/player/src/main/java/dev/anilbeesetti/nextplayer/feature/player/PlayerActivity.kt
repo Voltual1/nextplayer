@@ -59,6 +59,7 @@ import dev.anilbeesetti.nextplayer.feature.player.service.tryDecoderFallback
 import dev.anilbeesetti.nextplayer.feature.player.state.rememberMediaController
 import dev.anilbeesetti.nextplayer.feature.player.utils.PlayerApi
 import dev.anilbeesetti.nextplayer.feature.player.utils.PlaylistPlaybackContract
+import dev.anilbeesetti.nextplayer.feature.player.utils.VideoFrameCapture
 import dev.anilbeesetti.nextplayer.feature.player.utils.VideoRename
 import dev.anilbeesetti.nextplayer.feature.player.utils.isMediaStoreVideo
 import dev.anilbeesetti.nextplayer.feature.player.utils.toMediaQueue
@@ -115,6 +116,7 @@ class PlayerActivity : ComponentActivity() {
     private var playerApi by mutableStateOf(PlayerApi(Intent()))
     private var playbackRequestJob: Job? = null
     private var renameJob: Job? = null
+    private var screenshotJob: Job? = null
     private var videoToRename by mutableStateOf<VideoRename?>(null)
     private var pendingGrantItems: List<MediaItem> = emptyList()
     private val playbackStateListener = object : Player.Listener {
@@ -326,7 +328,52 @@ class PlayerActivity : ComponentActivity() {
         },
         tryDecoderFallback = { lifecycleScope.launch { mediaController?.tryDecoderFallback() } },
         requestRename = ::requestVideoRename,
+        takeScreenshot = ::takeScreenshot,
     )
+
+    private fun takeScreenshot() {
+        if (screenshotJob?.isActive == true) return
+        val controller = mediaController ?: return
+        val currentMediaItem = controller.currentMediaItem ?: return
+        val currentPosition = controller.currentPosition
+        val title = currentMediaItem.mediaMetadata.title?.toString()
+            ?: currentMediaItem.localConfiguration?.uri?.lastPathSegment
+            ?: "Video"
+
+        screenshotJob = lifecycleScope.launch {
+            val bitmap = VideoFrameCapture.captureFrame(
+                context = applicationContext,
+                mediaItem = currentMediaItem,
+                positionMs = currentPosition,
+            )
+            if (bitmap != null) {
+                val saved = VideoFrameCapture.saveBitmapToGallery(
+                    context = applicationContext,
+                    bitmap = bitmap,
+                    videoTitle = title,
+                )
+                if (saved) {
+                    Toast.makeText(
+                        this@PlayerActivity,
+                        coreUiR.string.screenshot_saved,
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                } else {
+                    Toast.makeText(
+                        this@PlayerActivity,
+                        coreUiR.string.screenshot_failed,
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                }
+            } else {
+                Toast.makeText(
+                    this@PlayerActivity,
+                    coreUiR.string.screenshot_failed,
+                    Toast.LENGTH_SHORT,
+                ).show()
+            }
+        }
+    }
 
     private fun requestVideoRename() {
         if (renameJob?.isActive == true || videoToRename != null) return

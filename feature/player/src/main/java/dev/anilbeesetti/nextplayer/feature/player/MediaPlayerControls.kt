@@ -231,6 +231,7 @@ internal fun MediaPlayerControls(
                     onShowOverlay = ::showOverlay,
                     onBackClick = { onAction(PlayerAction.NavigateUp) },
                     onPlayInBackgroundClick = { onAction(PlayerAction.PlayInBackground) },
+                    onTakeScreenshotClick = { onAction(PlayerAction.TakeScreenshot) },
                     onToggleTimeDisplay = { onAction(PlayerAction.ToggleTimeDisplay) },
                     onPictureInPictureClick = onPictureInPictureClick,
                     middleControlsModifier = Modifier.thenIf(condition = isTv) {

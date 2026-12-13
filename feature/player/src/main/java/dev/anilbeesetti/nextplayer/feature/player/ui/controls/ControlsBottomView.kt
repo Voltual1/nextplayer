@@ -82,6 +82,7 @@ fun ControlsBottomView(
     onPictureInPictureClick: () -> Unit,
     onPlaybackSpeedClick: () -> Unit,
     onPlayInBackgroundClick: () -> Unit,
+    onTakeScreenshotClick: () -> Unit,
     onSeek: (Long) -> Unit,
     onSeekEnd: () -> Unit,
 ) {
@@ -260,6 +261,12 @@ fun ControlsBottomView(
                         contentDescription = null,
                     )
                 }
+                PlayerButton(onClick = onTakeScreenshotClick) {
+                    Icon(
+                        painter = painterResource(R.drawable.camera_image),
+                        contentDescription = stringResource(R.string.take_screenshot),
+                    )
+                }
                 LoopButton(player = player)
                 ShuffleButton(player = player)
                 if (useCompactControls) {
@@ -302,6 +309,7 @@ private fun ControlsBottomViewPreview() {
                 onPictureInPictureClick = {},
                 onPlaybackSpeedClick = {},
                 onPlayInBackgroundClick = {},
+                onTakeScreenshotClick = {},
                 onSeek = {},
                 onSeekEnd = {},
             )
