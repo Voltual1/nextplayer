@@ -59,6 +59,7 @@ class PlayerViewModelTest {
                 setHdrEnabled = {},
                 tryDecoderFallback = {},
                 requestRename = {},
+                takeScreenshot = {},
             ),
         )
     }

@@ -264,6 +264,7 @@ class ControlsBottomViewTest {
                     onPictureInPictureClick = {},
                     onPlaybackSpeedClick = {},
                     onPlayInBackgroundClick = {},
+                    onTakeScreenshotClick = {},
                     onSeek = player::seekTo,
                     onSeekEnd = {},
                 )
